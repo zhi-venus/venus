@@ -1,0 +1,16 @@
+PODS:
+  - app (1.3.0)
+
+DEPENDENCIES:
+  - app (from `../app`)
+
+EXTERNAL SOURCES:
+  app:
+    :path: "../app"
+
+SPEC CHECKSUMS:
+  app: a0c5b5b0a93ac8637f94639b3c7e63347c244fc0
+
+PODFILE CHECKSUM: 6b919cdd1f5a34e6bda1ac03f40bc773299c32fa
+
+COCOAPODS: 1.16.2

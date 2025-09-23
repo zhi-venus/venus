@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "ohos-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/ohos.cmake",
+        "ENABLE_OHOS": "ON",
+        "ENABLE_ANDROID": "OFF",
+        "ENABLE_WARNINGS_AS_ERRORS": "OFF"
+      }
+    },
+    {
+      "name": "ohos-debug",
+      "inherits": "ohos-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "debug",
+        "ENABLE_LOGGING": "OFF",
+        "ENABLE_PROFILING": "OFF"
+      }
+    },
+    {
+      "name": "ohos-release",
+      "inherits": "ohos-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ENABLE_LOGGING": "OFF",
+        "ENABLE_PROFILING": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ohos-debug",
+      "configurePreset": "ohos-debug",
+      "jobs": 8
+    },
+    {
+      "name": "ohos-release",
+      "configurePreset": "ohos-release",
+      "jobs": 8
+    }
+  ]
+} 
